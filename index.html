@@ -3326,5 +3326,42 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 </script>
+<script>
+(function initMobileMicroBar() {
+  const filterBar = document.querySelector('.filter-bar');
+  const tabsNav = document.getElementById('tabsNav');
+  if (!filterBar || !tabsNav) return;
+
+  // Tạo ô chọn trang siêu gọn cho điện thoại
+  const sel = document.createElement('select');
+  sel.id = 'mobileTabSelect';
+  sel.style.display = 'none';
+  tabsNav.querySelectorAll('.tab-btn').forEach(btn => {
+    const opt = document.createElement('option');
+    opt.value = btn.dataset.tab;
+    opt.textContent = btn.textContent.trim();
+    sel.appendChild(opt);
+  });
+  sel.onchange = () => switchTab(sel.value);
+  filterBar.insertBefore(sel, filterBar.firstChild);
+
+  // Đồng bộ khi chuyển tab
+  const origSwitchTab = window.switchTab;
+  window.switchTab = function(tab) {
+    origSwitchTab(tab);
+    sel.value = tab;
+  };
+
+  // Rút gọn nút trên thanh tiêu đề khi màn hình nhỏ
+  if (window.innerWidth <= 640) {
+    const bPdf = document.getElementById('btnExportPdf');
+    const bReload = document.getElementById('btnReloadSheet');
+    const bRef = document.getElementById('btnRefresh');
+    if (bPdf) bPdf.textContent = '📄 PDF';
+    if (bReload) bReload.textContent = '⟳ Sheet';
+    if (bRef) bRef.textContent = '↻ Mới';
+  }
+})();
+</script>
 </body>
 </html>
