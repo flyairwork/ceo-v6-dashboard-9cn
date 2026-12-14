@@ -439,6 +439,70 @@
       #pdfExportArea, #pdfExportArea * { visibility: visible; }
       #pdfExportArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
     }
+  /* ===== TỐI ƯU MẬT ĐỘ CAO CHO ĐIỆN THOẠI ===== */
+@media (max-width: 640px) {
+  html, body { font-size: 12px; }
+
+  /* 1. Thu gọn Header & Bộ lọc */
+  .topbar { padding: calc(8px + env(safe-area-inset-top)) 10px 8px 10px; }
+  .brand-badge { width: 30px; height: 30px; font-size: 13px; }
+  .brand-name { font-size: 13px; }
+  .banner-line { font-size: 10.5px; gap: 4px; }
+  .topbar-actions { gap: 5px; width: 100%; justify-content: space-between; }
+  .topbar-actions .btn-sm { padding: 4px 7px; font-size: 11px; }
+  .user-chip { padding: 3px 7px; font-size: 11px; }
+
+  .controls-inner { padding: 6px 10px 0; }
+  .filter-bar { gap: 6px 8px; padding-bottom: 6px; }
+  .filter-label { display: none; }
+  select, input[type="date"], input[type="text"], input[type="number"] {
+    padding: 4px 6px; font-size: 11.5px;
+  }
+  .seg-btn { padding: 4px 7px; font-size: 11px; }
+  .tab-btn { padding: 7px 10px; font-size: 11.5px; }
+
+  /* 2. Thu gọn khung nội dung */
+  .main { margin: 8px auto 24px; padding: 0 8px; }
+  .section { padding: 10px; margin-bottom: 10px; border-radius: 10px; }
+  .section-head { margin-bottom: 8px; padding-bottom: 6px; gap: 6px; }
+  .section-title { font-size: 13px; }
+  .section-tag { font-size: 10px; padding: 1px 6px; }
+
+  /* 3. Ép thẻ KPI hiển thị 2 cột gọn gàng thay vì 1 cột dài */
+  .kpi-grid, .award-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .kpi-card { padding: 8px 9px; border-radius: 9px; border-left-width: 3px; }
+  .kpi-label { font-size: 10px; letter-spacing: 0; }
+  .kpi-value { font-size: 16.5px; margin: 3px 0 2px; }
+  .kpi-unit { font-size: 10.5px; }
+  .kpi-sub { font-size: 10px; padding-top: 4px; flex-wrap: wrap; gap: 2px; }
+  .pct-pill { font-size: 10px; padding: 1px 5px; }
+  .kpi-bar { height: 4px; margin-top: 4px; }
+
+  /* 4. Thu gọn chiều cao biểu đồ */
+  .chart-box { height: 210px; margin-top: 8px; }
+  .chart-box-sm { height: 195px; }
+
+  /* 5. Bảng mật độ cao + Cố định cột đầu tiên khi vuốt ngang */
+  .table-sort-bar { padding: 6px 8px; gap: 5px; font-size: 11px; }
+  .ts-filter { width: 120px; }
+  table { font-size: 11px; }
+  thead th, tbody td, tfoot td { padding: 5px 6px; white-space: nowrap; }
+  thead th:first-child, tbody td:first-child, tfoot td:first-child {
+    position: sticky; left: 0; z-index: 2;
+    box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08);
+  }
+  thead th:first-child { background: #0f3d5e; z-index: 3; }
+  tbody tr:nth-child(odd) td:first-child { background: #ffffff; }
+  tbody tr:nth-child(even) td:first-child { background: #f8fafc; }
+  tfoot td:first-child { background: #e2e8f0; }
+
+  /* 6. Thanh lọc giai đoạn Tab 8 */
+  .eval-filter-bar { padding: 8px; gap: 6px; }
+  .eval-stage-btn { padding: 4px 8px; font-size: 11px; }
+}
   </style>
 </head>
 <body>
