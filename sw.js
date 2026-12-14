@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webapp-v4'; // Đổi thành v2, v3... mỗi khi sửa giao diện
+const CACHE_NAME = 'webapp-v5'; // Đổi thành v2, v3... mỗi khi sửa giao diện
 
 // Danh sách các file giao diện cần lưu sẵn để chạy offline
 const STATIC_ASSETS = [
